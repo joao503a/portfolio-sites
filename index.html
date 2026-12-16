@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Portfólio de Sites — João Guilherme</title>
+<meta name="description" content="Sites rápidos e bonitos para negócios locais de Belo Horizonte: barbearias, hamburguerias, salões e pet shops. Veja exemplos navegáveis, serviços e preços.">
+<style>
+:root{
+  --bg:#f3f3f0; --surface:#ffffff; --ink:#15151a; --muted:#5c5c66; --line:#e2e2dc;
+  --accent:#5b2ee5; --accent-solid:#5b2ee5; --accent-ink:#ffffff; --lime:#c8f04a; --dark:#121218; --dark-ink:#f4f4ef;
+  --shadow:0 18px 44px rgba(20,20,30,.14); --radius:20px;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#0e0e12; --surface:#17171e; --ink:#f2f2ec; --muted:#a7a7b3; --line:#292933;
+    --accent:#8b6bff; --accent-solid:#6d4aff; --shadow:0 18px 44px rgba(0,0,0,.5); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;cursor:pointer;min-height:44px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+
+/* nav */
+nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+.brand{font-weight:900;letter-spacing:-.02em;font-size:1.05rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand .dot{width:30px;height:30px;border-radius:9px;background:var(--accent-solid);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:900}
+.nav-links{display:flex;gap:4px}
+.nav-links a{text-decoration:none;font-weight:600;font-size:.92rem;padding:12px;min-height:44px;display:inline-flex;align-items:center;border-radius:10px;color:var(--muted)}
+.nav-links a:hover{color:var(--ink);background:var(--surface)}
+@media(max-width:640px){ .nav-links a{padding:10px 8px;font-size:.86rem} .brand span.name{display:none} }
+
+/* hero */
+.hero{background:var(--dark);color:var(--dark-ink);border-radius:0 0 32px 32px;overflow:hidden;position:relative}
+.hero-in{padding-top:64px;padding-bottom:56px;position:relative;z-index:1}
+.hero .tag{display:inline-flex;align-items:center;gap:8px;border:1px solid #34343f;border-radius:999px;padding:6px 14px;font-size:.82rem;font-weight:600;color:#c9c9d4}
+.hero .tag i{width:8px;height:8px;border-radius:50%;background:var(--lime);display:inline-block}
+.hero h1{font-size:clamp(2.3rem,6.2vw,4.3rem);line-height:1.02;letter-spacing:-.03em;font-weight:900;margin:22px 0 18px;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p.lead{font-size:clamp(1.02rem,2.4vw,1.22rem);color:#c9c9d4;max-width:56ch;margin:0 0 30px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:14px;padding:14px 24px;font-weight:800;font-size:1rem;text-decoration:none;transition:transform .15s ease,background .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-lime{background:var(--lime);color:#151a05}
+.btn-ghost{background:transparent;color:var(--dark-ink);border:1.5px solid #3a3a47}
+.btn-accent{background:var(--accent-solid);color:var(--accent-ink)}
+.hero-facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:38px;padding-top:24px;border-top:1px solid #2a2a35;color:#a9a9b8;font-size:.92rem;font-weight:600}
+.hero-facts b{color:var(--dark-ink)}
+.hero-glow{position:absolute;right:-140px;top:-140px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(91,46,229,.55),transparent 65%);pointer-events:none}
+
+section{padding:64px 0 8px}
+.sec-head{max-width:640px;margin-bottom:30px}
+.sec-head .kicker{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.sec-head h2{font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-.025em;line-height:1.08;margin:8px 0 10px;font-weight:900}
+.sec-head p{color:var(--muted);margin:0;font-size:1.02rem}
+
+/* filters + cards */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:9px 18px;font-weight:700;font-size:.9rem;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media(max-width:760px){ .grid{grid-template-columns:1fr} }
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card .thumb{position:relative;aspect-ratio:16/9.5;overflow:hidden}
+.card .thumb img{width:100%;height:100%;object-fit:cover}
+.card .niche{position:absolute;top:14px;left:14px;background:rgba(10,10,14,.78);color:#fff;font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+.card-body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card-body h3{margin:0;font-size:1.32rem;letter-spacing:-.02em;font-weight:900}
+.card-body p{margin:0;color:var(--muted);font-size:.97rem}
+.feats{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.feats span{font-size:.78rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted)}
+.card .open{margin-top:auto;padding-top:8px}
+.open-btn{width:100%;border:0;border-radius:13px;padding:14px;font-weight:800;background:var(--ink);color:var(--bg);display:flex;justify-content:center;gap:8px;align-items:center}
+.open-btn:hover{background:var(--accent-solid);color:#fff}
+.hidden{display:none!important}
+
+/* pricing */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+@media(max-width:900px){ .price-grid{grid-template-columns:1fr} }
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:6px;position:relative}
+.plan.hot{border:2px solid var(--accent);box-shadow:var(--shadow)}
+.plan .badge{position:absolute;top:-13px;left:24px;background:var(--accent-solid);color:#fff;font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.plan h3{margin:0;font-size:1.12rem;font-weight:900;letter-spacing:-.01em}
+.plan .for{color:var(--muted);font-size:.92rem;margin:0}
+.plan .value{font-size:1.9rem;font-weight:900;letter-spacing:-.03em;margin:14px 0 2px}
+.plan .value small{font-size:.85rem;font-weight:700;color:var(--muted);letter-spacing:0}
+.plan ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px;font-size:.95rem}
+.plan li{display:flex;gap:9px;align-items:flex-start}
+.plan li::before{content:"✓";font-weight:900;color:var(--accent);flex:none}
+.price-note{margin-top:18px;color:var(--muted);font-size:.94rem}
+.price-note b{color:var(--ink)}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:900px){ .steps{grid-template-columns:repeat(2,1fr)} }
+@media(max-width:520px){ .steps{grid-template-columns:1fr} }
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.step .num{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:700;font-size:.85rem;color:var(--accent);border:1.5px solid var(--line);width:38px;height:38px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px}
+.step h3{margin:0 0 6px;font-size:1.05rem;font-weight:900}
+.step p{margin:0;color:var(--muted);font-size:.93rem}
+
+/* faq + cta */
+.faq{display:grid;gap:12px;max-width:760px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px 22px}
+summary{font-weight:800;cursor:pointer;padding:16px 0;min-height:44px;display:flex;align-items:center}
+details p{margin:0 0 18px;color:var(--muted)}
+.cta{background:var(--dark);color:var(--dark-ink);border-radius:28px;padding:48px 34px;margin:64px 0 70px;text-align:center;position:relative;overflow:hidden}
+.cta h2{font-size:clamp(1.7rem,4.5vw,2.6rem);letter-spacing:-.025em;margin:0 0 12px;font-weight:900}
+.cta p{color:#c9c9d4;max-width:52ch;margin:0 auto 26px}
+.cta .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+footer{border-top:1px solid var(--line);padding:28px 0 112px;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+/* demo overlay */
+.overlay{position:fixed;inset:0;z-index:100;background:var(--bg);overflow-y:auto;display:none}
+.overlay.open{display:block}
+.ov-bar{position:sticky;top:0;z-index:5;background:rgba(12,12,16,.92);color:#fff;backdrop-filter:blur(10px)}
+.ov-bar-in{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+.ov-bar .lbl{font-size:.85rem;font-weight:700;color:#c9c9d4;flex:1;min-width:0}
+.ov-bar .lbl b{color:#fff}
+.close-btn{background:var(--lime);color:#151a05;border:0;border-radius:11px;padding:10px 18px;font-weight:900;flex:none}
+.demo{font-family:inherit}
+.demo-hero{padding:70px 0 60px}
+.demo-hero h2{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.02;letter-spacing:-.03em;margin:14px 0 14px;font-weight:900}
+.demo-hero p{max-width:52ch;margin:0 0 26px;font-size:1.08rem}
+.demo .wrap{max-width:1020px}
+.demo-sec{padding:52px 0}
+.demo-sec h3{font-size:1.7rem;letter-spacing:-.02em;margin:0 0 22px;font-weight:900}
+.menu-list{display:grid;gap:0}
+.menu-item{display:flex;justify-content:space-between;gap:18px;padding:16px 0;border-bottom:1px dashed rgba(127,127,140,.4)}
+.menu-item b{font-size:1.02rem}
+.menu-item small{display:block;font-weight:500;opacity:.72;margin-top:2px}
+.menu-item .pr{font-weight:900;white-space:nowrap;font-size:1.05rem}
+.demo-cols{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:start}
+@media(max-width:820px){ .demo-cols{grid-template-columns:1fr} }
+.demo-img{border-radius:20px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.info-box{border-radius:18px;padding:24px}
+.info-box h4{margin:0 0 12px;font-size:1rem;font-weight:900}
+.info-box p{margin:0 0 8px;font-size:.95rem}
+.pill{display:inline-block;font-size:.76rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;padding:6px 13px;border-radius:999px}
+.demo-foot{padding:34px 0 60px;font-size:.9rem;opacity:.75;text-align:center}
+
+/* accessibility helpers */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:16px;top:-80px;z-index:300;background:var(--lime);color:#151a05;font-weight:800;padding:12px 18px;border-radius:12px;text-decoration:none;transition:top .15s ease}
+.skip-link:focus{top:12px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.hero :focus-visible,.cta :focus-visible,.demo :focus-visible,.ov-bar :focus-visible{outline-color:var(--lime)}
+summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* quote form (inside dark CTA) */
+.quote-form{text-align:left;max-width:560px;margin:28px auto 0;display:grid;gap:16px}
+.field{display:grid;gap:6px}
+.field label{font-weight:700;color:var(--dark-ink)}
+.field .hint{font-size:.88rem;color:#c9c9d4;margin:0}
+.field input[type="text"],.field select,.field textarea{width:100%;border:1.5px solid #3a3a47;border-radius:12px;background:#fff;color:#15151a;padding:13px 14px;font:inherit;min-height:48px}
+.field textarea{min-height:96px;resize:vertical}
+.field [aria-invalid="true"]{border-color:#ff8a75;box-shadow:0 0 0 2px rgba(255,138,117,.35)}
+.err{display:none;color:#ffb59f;font-weight:700;font-size:.9rem;margin:0}
+.err.show{display:block}
+.consent{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid #34343f;border-radius:14px;padding:16px}
+.consent input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--lime)}
+.consent label{color:var(--dark-ink);font-size:.95rem}
+.link-btn{background:none;border:0;color:var(--lime);font-weight:700;text-decoration:underline;padding:6px 2px;min-height:44px}
+.form-note{font-size:.9rem;color:#c9c9d4;margin:0}
+.msg-result{display:none;text-align:left;max-width:560px;margin:20px auto 0;background:rgba(255,255,255,.05);border:1px solid #34343f;border-radius:16px;padding:20px}
+.msg-result.show{display:block}
+.msg-result label{font-weight:800;color:var(--dark-ink);display:block;margin-bottom:8px}
+.msg-result textarea{width:100%;border:1.5px solid #3a3a47;border-radius:12px;background:#fff;color:#15151a;padding:13px 14px;font:inherit;min-height:120px;resize:vertical}
+.msg-result .row{justify-content:flex-start;margin-top:14px}
+
+/* footer identification + legal links */
+footer .wrap{display:block}
+.foot-id{font-weight:700;color:var(--ink);margin:0 0 6px}
+.foot-legal{display:flex;flex-wrap:wrap;gap:4px 8px;margin:14px 0;padding:0;list-style:none}
+.foot-legal button{background:none;border:0;color:var(--accent);font-weight:700;text-decoration:underline;padding:10px 6px;min-height:44px}
+footer p{margin:0 0 6px;max-width:78ch}
+footer a{color:var(--accent);font-weight:700;overflow-wrap:anywhere}
+
+/* legal pages */
+.legal{max-width:780px;margin:0 auto;padding:44px 20px 76px}
+.legal h2{font-size:clamp(1.8rem,4.5vw,2.5rem);letter-spacing:-.025em;line-height:1.1;margin:0 0 8px;font-weight:900}
+.legal .updated{color:var(--muted);font-weight:600;margin:0 0 28px}
+.legal h3{font-size:1.14rem;font-weight:900;margin:30px 0 8px;letter-spacing:-.01em}
+.legal p,.legal li{color:var(--ink)}
+.legal p{margin:0 0 12px}
+.legal ul{margin:0 0 14px;padding-left:22px;display:grid;gap:7px}
+.legal a{color:var(--accent);font-weight:700}
+.legal .link-btn{color:var(--accent);padding:2px;min-height:0}
+.demo-foot .link-btn{color:inherit;padding:8px 4px;min-height:44px}
+.toast{position:fixed;left:50%;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:#15151a;color:#fff;border:1px solid #34343f;padding:14px 22px;border-radius:14px;font-weight:700;font-size:.94rem;z-index:200;transition:transform .25s ease;max-width:92vw;text-align:center;box-shadow:var(--shadow)}
+.toast.show{transform:translate(-50%,0)}
+
+/* WhatsApp */
+.btn-wa{background:#0e7a3d;color:#fff}
+.btn-wa:hover{background:#0a6532}
+.btn-wa svg,.wa-float svg{width:22px;height:22px;flex:none;fill:currentColor}
+.form-actions{display:grid;gap:10px}
+.form-actions .btn{justify-content:center;width:100%}
+.cta .contact-line{margin:0 auto 4px;font-weight:700;color:var(--dark-ink)}
+.cta .contact-line a{color:var(--lime);font-weight:800;overflow-wrap:anywhere}
+.wa-float{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;display:inline-flex;align-items:center;gap:9px;background:#0e7a3d;color:#fff;text-decoration:none;font-weight:900;font-size:1rem;padding:14px 20px;border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.30);min-height:52px}
+.wa-float:hover{background:#0a6532}
+.wa-float:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:520px){ .wa-float{right:14px;padding:13px 18px} }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#" aria-label="João Guilherme — início"><span class="dot" aria-hidden="true">JG</span><span class="name">João Guilherme</span></a>
+    <div class="nav-links">
+      <a href="#exemplos">Exemplos</a>
+      <a href="#precos">Preços</a>
+      <a href="#processo">Como funciona</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-glow"></div>
+  <div class="wrap hero-in">
+    <span class="tag"><i aria-hidden="true"></i> Sites para negócios locais · Belo Horizonte, MG</span>
+    <h1>Seu negócio merece um site que <em>vende por você</em>.</h1>
+    <p class="lead">Sou o João Guilherme e crio sites rápidos, bonitos e fáceis de usar no celular — com cardápio, serviços, preços e botão direto pro seu WhatsApp. Sem complicação e com preço fechado antes de começar.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-lime" href="#exemplos">Ver sites de exemplo ↓</a>
+      <a class="btn btn-ghost" href="#precos">Ver preços</a>
+    </div>
+    <div class="hero-facts">
+      <span><b>4 conceitos</b> navegáveis abaixo</span>
+      <span><b>Preço fechado</b> antes de começar</span>
+      <span><b>50%</b> pra começar, resto na entrega</span>
+      <span>Feito pra <b>celular</b> primeiro</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="conteudo" tabindex="-1">
+
+  <section id="exemplos">
+    <div class="sec-head">
+      <span class="kicker">Portfólio</span>
+      <h2>Exemplos que você pode abrir e navegar</h2>
+      <p>Cada card abre um site completo de demonstração, do jeito que o do seu negócio ficaria. Os nomes e preços são fictícios — o seu entra com a sua marca, suas fotos e seus valores.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filtrar exemplos por tipo de negócio">
+      <button class="chip" data-filter="todos" aria-pressed="true">Todos</button>
+      <button class="chip" data-filter="beleza" aria-pressed="false">Beleza</button>
+      <button class="chip" data-filter="alimentacao" aria-pressed="false">Alimentação</button>
+      <button class="chip" data-filter="servicos" aria-pressed="false">Serviços</button>
+    </div>
+
+    <p class="sr-only" id="filterStatus" role="status" aria-live="polite"></p>
+    <div class="grid" id="cards">
+      <article class="card" data-cat="beleza">
+        <div class="thumb"><img src="assets/barbearia.jpg" alt="Foto ilustrativa: barbeiro finalizando o cabelo de um cliente sentado em frente ao espelho, em barbearia com parede de tijolos" loading="lazy" decoding="async"><span class="niche">Barbearia</span></div>
+        <div class="card-body">
+          <h3>Navalha &amp; Estilo</h3>
+          <p>Site de página única com tabela de serviços, horários e botão de agendamento direto no WhatsApp.</p>
+          <div class="feats"><span>Serviços e preços</span><span>Agendamento</span><span>Horários</span></div>
+          <div class="open"><button class="open-btn" data-open="demo-barbearia" aria-label="Abrir site de exemplo da barbearia Navalha e Estilo">Abrir site de exemplo <span aria-hidden="true">↗</span></button></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="alimentacao">
+        <div class="thumb"><img src="assets/hamburgueria.jpg" alt="Foto ilustrativa: hambúrguer com queijo derretido, tomate e alface sobre mesa de madeira" loading="lazy" decoding="async"><span class="niche">Hamburgueria</span></div>
+        <div class="card-body">
+          <h3>Brasa Burger</h3>
+          <p>Cardápio digital completo com combos e botão de pedido — o cliente escolhe e já chama no WhatsApp.</p>
+          <div class="feats"><span>Cardápio digital</span><span>Combos</span><span>Pedido no WhatsApp</span></div>
+          <div class="open"><button class="open-btn" data-open="demo-burger" aria-label="Abrir site de exemplo da hamburgueria Brasa Burger">Abrir site de exemplo <span aria-hidden="true">↗</span></button></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="beleza">
+        <div class="thumb"><img src="assets/salao.jpg" alt="Foto ilustrativa: cliente sentada na cadeira do salão enquanto a cabeleireira se prepara para atendê-la" loading="lazy" decoding="async" style="object-position:50% 30%"><span class="niche">Salão de beleza</span></div>
+        <div class="card-body">
+          <h3>Studio Essência</h3>
+          <p>Visual leve e elegante com serviços, valores a partir de e agendamento em um toque.</p>
+          <div class="feats"><span>Serviços e valores</span><span>Agendamento</span><span>Visual da marca</span></div>
+          <div class="open"><button class="open-btn" data-open="demo-salao" aria-label="Abrir site de exemplo do salão Studio Essência">Abrir site de exemplo <span aria-hidden="true">↗</span></button></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="servicos">
+        <div class="thumb"><img src="assets/pet.jpg" alt="Foto ilustrativa: cachorro pequeno sendo tosado com máquina em mesa de banho e tosa" loading="lazy" decoding="async" style="object-position:50% 35%"><span class="niche">Pet shop</span></div>
+        <div class="card-body">
+          <h3>Pet Amigo Fiel</h3>
+          <p>Banho, tosa e pacotes mensais com preços por porte e agendamento rápido pelo WhatsApp.</p>
+          <div class="feats"><span>Preços por porte</span><span>Pacotes</span><span>Agendamento</span></div>
+          <div class="open"><button class="open-btn" data-open="demo-pet" aria-label="Abrir site de exemplo do pet shop Pet Amigo Fiel">Abrir site de exemplo <span aria-hidden="true">↗</span></button></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="precos">
+    <div class="sec-head">
+      <span class="kicker">Serviços e preços</span>
+      <h2>Preço fechado, sem surpresa</h2>
+      <p>Você sabe quanto vai pagar antes de começar. O valor final depende do tamanho do site e é combinado por escrito na conversa.</p>
+    </div>
+    <div class="price-grid">
+      <div class="plan">
+        <h3>Página de links ou cardápio</h3>
+        <p class="for">Pra quem vive de Instagram e WhatsApp e quer um link profissional na bio.</p>
+        <div class="value">R$ 200–400</div>
+        <ul>
+          <li>Links de WhatsApp, Instagram e localização</li>
+          <li>Cardápio ou lista de serviços com preços</li>
+          <li>Visual com as cores do seu negócio</li>
+          <li>Funciona perfeito no celular</li>
+        </ul>
+      </div>
+      <div class="plan hot">
+        <span class="badge">Recomendado</span>
+        <h3>Site de página única</h3>
+        <p class="for">O site completo do negócio local: quem você é, o que oferece e como chamar.</p>
+        <div class="value">R$ 350–600</div>
+        <ul>
+          <li>Tudo da página de links</li>
+          <li>Serviços, preços, fotos e horários</li>
+          <li>Botão de WhatsApp em destaque</li>
+          <li>Mapa e como chegar</li>
+          <li>Título e descrição preparados para buscadores</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <h3>Site até 5 páginas</h3>
+        <p class="for">Pra quem quer separar cardápio, galeria, sobre e contato em páginas próprias.</p>
+        <div class="value">R$ 700–1.200</div>
+        <ul>
+          <li>Até 5 páginas completas</li>
+          <li>Galeria de fotos do trabalho</li>
+          <li>Página de cada serviço ou categoria</li>
+          <li>Formulário de orçamento</li>
+        </ul>
+      </div>
+    </div>
+    <p class="price-note">Pagamento simples: <b>50% pra começar</b> e o restante só na entrega, com o site no ar. Ajustes de texto, foto e preço depois da entrega são combinados à parte, sem mensalidade obrigatória. Domínio, hospedagem e ferramentas pagas, quando necessárias, são discriminados na proposta antes de qualquer pagamento.</p>
+  </section>
+
+  <section id="processo">
+    <div class="sec-head">
+      <span class="kicker">Como funciona</span>
+      <h2>Do primeiro oi ao site no ar</h2>
+      <p>Processo direto, pensado pra quem não tem tempo a perder.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><h3>Conversa rápida</h3><p>Você me conta do negócio e responde 3 perguntas simples: o que vende, pra quem e o que o cliente mais pergunta.</p></div>
+      <div class="step"><div class="num">02</div><h3>Preço fechado</h3><p>Com as respostas, passo por escrito escopo, prazo, valor final e custos de terceiros, se houver. Sem taxa escondida e sem mudar no meio do caminho.</p></div>
+      <div class="step"><div class="num">03</div><h3>50% e construção</h3><p>Com metade do valor, começo a montar. Você acompanha e pede ajustes de texto, foto e cor.</p></div>
+      <div class="step"><div class="num">04</div><h3>Entrega no ar</h3><p>Site publicado, link na sua mão pra colocar na bio e no Google. Restante do pagamento só aqui.</p></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="sec-head">
+      <span class="kicker">Dúvidas frequentes</span>
+      <h2>Antes de pedir o orçamento</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Preciso ter logo e fotos profissionais?</summary><p>Não. Se você já tem, uso as suas. Se não tem, monto o visual com cores e tipografia que combinam com o negócio e uso fotos de qualidade do seu ramo até você ter as suas.</p></details>
+      <details><summary>O site funciona no celular?</summary><p>Sim — é feito pensando no celular primeiro, porque é de lá que vem quase todo cliente de negócio local. Também abre normalmente no computador.</p></details>
+      <details><summary>Já tenho Instagram. Pra que site?</summary><p>O Instagram mostra seu trabalho pra quem já te segue. O site é o endereço que pode aparecer no Google quando alguém procura “barbearia perto de mim”, reúne preços e horários num lugar só e leva direto pro seu WhatsApp — sem depender do algoritmo.</p></details>
+      <details><summary>O site usa cookies ou rastreamento?</summary><p>Por padrão, não. Os sites que entrego não usam cookies de publicidade nem ferramentas de rastreamento sem necessidade. Se um dia você quiser medir visitas (analytics) ou incorporar mapa, vídeo ou rede social, isso entra com aviso de cookies com opções de aceitar e recusar com o mesmo destaque, e a política de cookies é atualizada antes de ativar.</p></details>
+      <details><summary>De onde vêm as fotos e os depoimentos?</summary><p>Das suas fotos reais ou de banco de imagens com licença de uso comercial, sempre com a origem registrada. Não uso avaliação, depoimento ou número de clientes inventado: se entrar depoimento no seu site, é de cliente real, com autorização.</p></details>
+      <details><summary>Como peço um orçamento?</summary><p>É só me chamar no WhatsApp <a href="https://wa.me/5531982705799?text=Oi%2C%20Jo%C3%A3o!%20Vi%20seu%20portf%C3%B3lio%20de%20sites%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">(31) 98270-5799</a> com o nome do negócio e o que você vende — ou preencher o formulário abaixo, que já abre a conversa com a mensagem pronta. Respondo com as 3 perguntas rápidas e, na sequência, o preço fechado.</p></details>
+    </div>
+  </section>
+
+  <div class="cta" id="orcamento">
+    <h2>Quer um site assim pro seu negócio?</h2>
+    <p>Preencha só o essencial e toque em <b>Enviar pelo WhatsApp</b>: a conversa comigo abre com a mensagem já preenchida e você só confirma o envio lá. Respondo com as perguntas rápidas e o preço fechado.</p>
+    <p class="contact-line">WhatsApp: <a href="https://wa.me/5531982705799?text=Oi%2C%20Jo%C3%A3o!%20Vi%20seu%20portf%C3%B3lio%20de%20sites%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" aria-label="Falar com João Guilherme no WhatsApp, número (31) 98270-5799 (abre em nova aba)">(31) 98270-5799</a> · E-mail: <a href="mailto:joaoguilherme.sites@gmail.com">joaoguilherme.sites@gmail.com</a></p>
+    <form class="quote-form" id="quoteForm" novalidate>
+      <div class="field">
+        <label for="f-nome">Nome do negócio *</label>
+        <input type="text" id="f-nome" name="negocio" autocomplete="organization" maxlength="80" aria-describedby="err-nome" required>
+        <p class="err" id="err-nome"></p>
+      </div>
+      <div class="field">
+        <label for="f-tipo">Tipo de negócio *</label>
+        <select id="f-tipo" name="tipo" aria-describedby="err-tipo" required>
+          <option value="">Selecione…</option>
+          <option>Barbearia</option>
+          <option>Hamburgueria / alimentação</option>
+          <option>Salão de beleza / estética</option>
+          <option>Pet shop</option>
+          <option>Outro negócio local</option>
+        </select>
+        <p class="err" id="err-tipo"></p>
+      </div>
+      <div class="field">
+        <label for="f-need">O que você precisa? (opcional)</label>
+        <p class="hint" id="hint-need">Ex.: cardápio com preços e botão de pedido. Não envie senha, número de cartão nem dados sensíveis.</p>
+        <textarea id="f-need" name="necessidade" maxlength="500" aria-describedby="hint-need"></textarea>
+      </div>
+      <div>
+        <div class="consent">
+          <input type="checkbox" id="f-consent" aria-describedby="err-consent" required>
+          <label for="f-consent">Concordo que as informações acima sejam usadas apenas para responder ao meu pedido de orçamento. *</label>
+        </div>
+        <p class="err" id="err-consent" style="margin-top:8px"></p>
+        <button type="button" class="link-btn" data-open="privacidade">Ler a Política de Privacidade</button>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-wa"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg> Enviar pelo WhatsApp</button>
+        <button type="button" class="btn btn-ghost" id="generateOnly">Gerar mensagem para copiar</button>
+      </div>
+      <p class="form-note">Esta página não envia nem salva nada: sem cookies, sem cadastro e sem rastreamento. Ao tocar em Enviar pelo WhatsApp, o seu WhatsApp abre com o texto pronto — a mensagem só sai quando você apertar enviar lá dentro.</p>
+    </form>
+    <div class="msg-result" id="msgResult">
+      <label for="msgOut">Sua mensagem pronta</label>
+      <textarea id="msgOut" readonly></textarea>
+      <div class="row">
+        <a class="btn btn-wa" id="waGenerated" href="https://wa.me/5531982705799" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg> Abrir WhatsApp com a mensagem</a>
+        <button type="button" class="btn btn-lime" id="copyGenerated">Copiar mensagem</button>
+        <a class="btn btn-ghost" href="#exemplos">Rever os exemplos</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-id">João Guilherme — criação de sites para negócios locais</p>
+    <p>Belo Horizonte, MG · Atendimento online · WhatsApp: <a href="https://wa.me/5531982705799?text=Oi%2C%20Jo%C3%A3o!%20Vi%20seu%20portf%C3%B3lio%20de%20sites%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" aria-label="Falar com João Guilherme no WhatsApp, número (31) 98270-5799 (abre em nova aba)">(31) 98270-5799</a> · E-mail: <a href="mailto:joaoguilherme.sites@gmail.com">joaoguilherme.sites@gmail.com</a></p>
+    <ul class="foot-legal" aria-label="Páginas legais">
+      <li><button type="button" data-open="privacidade">Política de Privacidade</button></li>
+      <li><button type="button" data-open="termos">Termos de Uso e Contratação</button></li>
+      <li><button type="button" data-open="cookies">Política de Cookies</button></li>
+      <li><button type="button" data-open="reembolso">Reembolso e Cancelamento</button></li>
+      <li><button type="button" data-open="acessibilidade">Acessibilidade</button></li>
+    </ul>
+    <p>Os sites de exemplo são conceitos demonstrativos, com nomes, preços e horários fictícios. Fotos ilustrativas de banco de imagens (Pexels), usadas sob licença de uso.</p>
+    <p>© 2026 João Guilherme. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<!-- ===== DEMO: BARBEARIA ===== -->
+<div class="overlay" id="demo-barbearia" role="dialog" aria-modal="true" aria-label="Site de exemplo: Barbearia Navalha e Estilo">
+  <div class="ov-bar"><div class="ov-bar-in"><span class="lbl">Exemplo de portfólio · <b>Barbearia Navalha &amp; Estilo</b> (nome e preços fictícios)</span><button class="close-btn" data-close>← Voltar</button></div></div>
+  <div class="demo" style="background:#14110d;color:#f3ead9">
+    <div class="demo-hero"><div class="wrap">
+      <span class="pill" style="background:#c9a24b;color:#1a1408">Barbearia · Belo Horizonte</span>
+      <h2>Navalha &amp; Estilo</h2>
+      <p>Corte na régua, barba alinhada e cerveja gelada enquanto espera. Agende seu horário e chegue sem fila.</p>
+      <button class="btn" style="background:#c9a24b;color:#1a1408" data-demo-cta>Agendar no WhatsApp</button>
+    </div></div>
+    <div class="demo-sec"><div class="wrap demo-cols">
+      <div>
+        <h3>Serviços</h3>
+        <div class="menu-list">
+          <div class="menu-item"><div><b>Corte masculino</b><small>Social, degradê ou na tesoura</small></div><span class="pr">R$ 40</span></div>
+          <div class="menu-item"><div><b>Barba desenhada</b><small>Toalha quente e navalha</small></div><span class="pr">R$ 35</span></div>
+          <div class="menu-item"><div><b>Corte + barba</b><small>O combo mais pedido da casa</small></div><span class="pr">R$ 65</span></div>
+          <div class="menu-item"><div><b>Sobrancelha</b><small>Limpeza e desenho</small></div><span class="pr">R$ 15</span></div>
+          <div class="menu-item"><div><b>Pigmentação</b><small>Cobertura de falhas no corte ou barba</small></div><span class="pr">R$ 30</span></div>
+        </div>
+      </div>
+      <div>
+        <img class="demo-img" src="assets/barbearia.jpg" alt="Foto ilustrativa: barbeiro finalizando o cabelo de um cliente em frente ao espelho" loading="lazy" decoding="async">
+        <div class="info-box" style="background:#1e1a13;margin-top:18px">
+          <h4>Horários</h4>
+          <p>Segunda a sexta · 9h às 20h</p>
+          <p>Sábado · 8h às 18h</p>
+          <p style="opacity:.75">Atendemos com hora marcada e por ordem de chegada.</p>
+        </div>
+      </div>
+    </div></div>
+    <div class="demo-foot">Navalha &amp; Estilo — conceito demonstrativo criado para portfólio, com dados fictícios.<br><button type="button" class="link-btn" data-open="privacidade">Privacidade</button> · <button type="button" class="link-btn" data-open="termos">Termos</button> · <button type="button" class="link-btn" data-open="cookies">Cookies</button></div>
+  </div>
+</div>
+
+<!-- ===== DEMO: BURGER ===== -->
+<div class="overlay" id="demo-burger" role="dialog" aria-modal="true" aria-label="Site de exemplo: Brasa Burger">
+  <div class="ov-bar"><div class="ov-bar-in"><span class="lbl">Exemplo de portfólio · <b>Brasa Burger</b> (nome e preços fictícios)</span><button class="close-btn" data-close>← Voltar</button></div></div>
+  <div class="demo" style="background:#160d0b;color:#f7e9dd">
+    <div class="demo-hero"><div class="wrap">
+      <span class="pill" style="background:#bf3513;color:#fff">Hamburgueria · Delivery e retirada</span>
+      <h2>Brasa Burger</h2>
+      <p>Smash na chapa, queijo derretendo e pão macio. Peça pelo WhatsApp e receba quentinho em casa.</p>
+      <button class="btn" style="background:#bf3513;color:#fff" data-demo-cta>Pedir agora no WhatsApp</button>
+    </div></div>
+    <div class="demo-sec"><div class="wrap demo-cols">
+      <div>
+        <h3>Cardápio</h3>
+        <div class="menu-list">
+          <div class="menu-item"><div><b>Brasa Clássico</b><small>Smash 100g, queijo, alface, tomate e molho da casa</small></div><span class="pr">R$ 24</span></div>
+          <div class="menu-item"><div><b>Duplo Bacon</b><small>Dois smash, bacon crocante e cheddar cremoso</small></div><span class="pr">R$ 34</span></div>
+          <div class="menu-item"><div><b>Frango Crocante</b><small>Filé empanado, maionese temperada e picles</small></div><span class="pr">R$ 26</span></div>
+          <div class="menu-item"><div><b>Combo Brasa</b><small>Burger + batata rústica + refrigerante lata</small></div><span class="pr">R$ 39</span></div>
+          <div class="menu-item"><div><b>Batata rústica</b><small>Com páprica defumada e maionese da casa</small></div><span class="pr">R$ 16</span></div>
+        </div>
+      </div>
+      <div>
+        <img class="demo-img" src="assets/hamburgueria.jpg" alt="Foto ilustrativa: hambúrguer com queijo derretido, tomate e alface" loading="lazy" decoding="async">
+        <div class="info-box" style="background:#221310;margin-top:18px">
+          <h4>Funcionamento</h4>
+          <p>Terça a domingo · 18h às 23h30</p>
+          <p>Entrega no bairro e retirada no balcão.</p>
+          <p style="opacity:.75">Pix, cartão e dinheiro.</p>
+        </div>
+      </div>
+    </div></div>
+    <div class="demo-foot">Brasa Burger — conceito demonstrativo criado para portfólio, com dados fictícios.<br><button type="button" class="link-btn" data-open="privacidade">Privacidade</button> · <button type="button" class="link-btn" data-open="termos">Termos</button> · <button type="button" class="link-btn" data-open="cookies">Cookies</button></div>
+  </div>
+</div>
+
+<!-- ===== DEMO: SALÃO ===== -->
+<div class="overlay" id="demo-salao" role="dialog" aria-modal="true" aria-label="Site de exemplo: Studio Essência">
+  <div class="ov-bar"><div class="ov-bar-in"><span class="lbl">Exemplo de portfólio · <b>Studio Essência</b> (nome e preços fictícios)</span><button class="close-btn" data-close>← Voltar</button></div></div>
+  <div class="demo" style="background:#faf3f0;color:#3a2723">
+    <div class="demo-hero"><div class="wrap">
+      <span class="pill" style="background:#a94f3c;color:#fff">Salão de beleza · Belo Horizonte</span>
+      <h2>Studio Essência</h2>
+      <p>Cabelo, unhas e sobrancelha num espaço feito pra você relaxar e sair se sentindo nova.</p>
+      <button class="btn" style="background:#a94f3c;color:#fff" data-demo-cta>Agendar meu horário</button>
+    </div></div>
+    <div class="demo-sec"><div class="wrap demo-cols">
+      <div>
+        <h3>Serviços</h3>
+        <div class="menu-list">
+          <div class="menu-item"><div><b>Corte + escova</b><small>Com lavagem e finalização</small></div><span class="pr">a partir de R$ 70</span></div>
+          <div class="menu-item"><div><b>Coloração</b><small>Raiz ou cabelo todo, com tratamento</small></div><span class="pr">a partir de R$ 140</span></div>
+          <div class="menu-item"><div><b>Progressiva</b><small>Sem formol, brilho espelhado</small></div><span class="pr">a partir de R$ 180</span></div>
+          <div class="menu-item"><div><b>Manicure + pedicure</b><small>Esmaltação tradicional ou em gel</small></div><span class="pr">R$ 55</span></div>
+          <div class="menu-item"><div><b>Design de sobrancelha</b><small>Com henna ou só limpeza</small></div><span class="pr">R$ 35</span></div>
+        </div>
+      </div>
+      <div>
+        <img class="demo-img" src="assets/salao.jpg" alt="Foto ilustrativa: cliente sentada na cadeira do salão aguardando o atendimento" loading="lazy" decoding="async" style="object-position:50% 30%">
+        <div class="info-box" style="background:#fff;margin-top:18px;box-shadow:0 10px 30px rgba(90,50,40,.10)">
+          <h4>Horários</h4>
+          <p>Terça a sábado · 9h às 19h</p>
+          <p style="opacity:.75">Agendamento pelo WhatsApp, com lembrete no dia anterior.</p>
+        </div>
+      </div>
+    </div></div>
+    <div class="demo-foot">Studio Essência — conceito demonstrativo criado para portfólio, com dados fictícios.<br><button type="button" class="link-btn" data-open="privacidade">Privacidade</button> · <button type="button" class="link-btn" data-open="termos">Termos</button> · <button type="button" class="link-btn" data-open="cookies">Cookies</button></div>
+  </div>
+</div>
+
+<!-- ===== DEMO: PET ===== -->
+<div class="overlay" id="demo-pet" role="dialog" aria-modal="true" aria-label="Site de exemplo: Pet Amigo Fiel">
+  <div class="ov-bar"><div class="ov-bar-in"><span class="lbl">Exemplo de portfólio · <b>Pet Amigo Fiel</b> (nome e preços fictícios)</span><button class="close-btn" data-close>← Voltar</button></div></div>
+  <div class="demo" style="background:#eef6f2;color:#17352a">
+    <div class="demo-hero"><div class="wrap">
+      <span class="pill" style="background:#0e7a5f;color:#fff">Pet shop · Banho e tosa</span>
+      <h2>Pet Amigo Fiel</h2>
+      <p>Seu pet limpo, cheiroso e sem estresse — com foto do antes e depois direto no seu WhatsApp.</p>
+      <button class="btn" style="background:#0e7a5f;color:#fff" data-demo-cta>Agendar banho e tosa</button>
+    </div></div>
+    <div class="demo-sec"><div class="wrap demo-cols">
+      <div>
+        <h3>Serviços e pacotes</h3>
+        <div class="menu-list">
+          <div class="menu-item"><div><b>Banho — porte pequeno</b><small>Até 10 kg, com hidratação</small></div><span class="pr">R$ 45</span></div>
+          <div class="menu-item"><div><b>Banho — porte médio/grande</b><small>Acima de 10 kg, com hidratação</small></div><span class="pr">R$ 65</span></div>
+          <div class="menu-item"><div><b>Tosa higiênica</b><small>Barriga, patinhas e região íntima</small></div><span class="pr">R$ 30</span></div>
+          <div class="menu-item"><div><b>Tosa completa</b><small>Na máquina ou na tesoura</small></div><span class="pr">a partir de R$ 70</span></div>
+          <div class="menu-item"><div><b>Pacote mensal</b><small>4 banhos + 1 tosa higiênica</small></div><span class="pr">R$ 149</span></div>
+        </div>
+      </div>
+      <div>
+        <img class="demo-img" src="assets/pet.jpg" alt="Foto ilustrativa: cachorro pequeno sendo tosado com máquina" loading="lazy" decoding="async" style="object-position:50% 35%">
+        <div class="info-box" style="background:#fff;margin-top:18px;box-shadow:0 10px 30px rgba(20,70,55,.10)">
+          <h4>Horários</h4>
+          <p>Segunda a sábado · 8h às 18h</p>
+          <p style="opacity:.75">Buscamos e levamos no bairro (consultar taxa).</p>
+        </div>
+      </div>
+    </div></div>
+    <div class="demo-foot">Pet Amigo Fiel — conceito demonstrativo criado para portfólio, com dados fictícios.<br><button type="button" class="link-btn" data-open="privacidade">Privacidade</button> · <button type="button" class="link-btn" data-open="termos">Termos</button> · <button type="button" class="link-btn" data-open="cookies">Cookies</button></div>
+  </div>
+</div>
+
+
+<!-- ===== LEGAL: PRIVACIDADE ===== -->
+<div class="overlay" id="privacidade" role="dialog" aria-modal="true" aria-labelledby="privacidade-titulo">
+  <div class="ov-bar"><div class="ov-bar-in"><span class="lbl"><b>Política de Privacidade</b></span><button class="close-btn" data-close>← Voltar</button></div></div>
+  <article class="legal">
+    <h2 id="privacidade-titulo">Política de Privacidade</h2>
+    <p class="updated">Última atualização: 16 de dezembro de 2026.</p>
+    <p>Esta política explica, em linguagem simples, quais dados pessoais são tratados quando você visita este portfólio, pede um orçamento ou contrata a criação de um site, conforme a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).</p>
+
+    <h3>1. Quem é o responsável</h3>
+    <p>João Guilherme, criador de sites para negócios locais, com atendimento online a partir de Belo Horizonte, MG. O atendimento é pelo WhatsApp (31) 98270-5799; o canal para falar sobre privacidade e exercer seus direitos é o e-mail <a href="mailto:joaoguilherme.sites@gmail.com">joaoguilherme.sites@gmail.com</a>. Pedidos sobre dados pessoais são atendidos sem custo.</p>
+
+    <h3>2. O que esta página coleta</h3>
+    <ul>
+      <li><b>Nada de forma automática:</b> esta página não usa cookies, não tem ferramenta de analytics, pixel de publicidade, fontes externas nem conteúdo incorporado de terceiros. Não há cadastro nem rastreamento da sua navegação.</li>
+      <li><b>Formulário de orçamento:</b> o que você digita fica apenas no seu aparelho e serve para montar a mensagem que abre no seu WhatsApp (ou que você copia e envia pelo canal que escolher). Nada é transmitido nem salvo por esta página; o envio só acontece no WhatsApp, quando você confirma lá, e a partir daí vale também a política de privacidade do WhatsApp.</li>
+      <li><b>Registros técnicos da hospedagem:</b> o serviço que hospeda a página pode gerar registros de acesso (como endereço IP, navegador, data e hora) para segurança e funcionamento, conforme a política dele.</li>
+    </ul>
+
+    <h3>3. Dados que você envia ao pedir orçamento ou contratar</h3>
+    <p>Nome, nome do negócio, contato (telefone ou perfil), informações do projeto e, na contratação, dados necessários ao pagamento e à emissão de comprovantes. Só é pedido o necessário para responder e executar o serviço. <b>Não envie</b> senha, número completo de cartão, documentos ou dados sensíveis (saúde, religião, opinião política etc.) — eles não são necessários.</p>
+
+    <h3>4. Para que os dados são usados (finalidades e bases legais)</h3>
+    <ul>
+      <li>Responder ao pedido de orçamento e preparar a proposta — procedimentos preliminares a contrato, a seu pedido (LGPD, art. 7º, V);</li>
+      <li>Executar o contrato de criação do site e prestar suporte combinado — execução de contrato (art. 7º, V);</li>
+      <li>Cumprir obrigações legais e fiscais — obrigação legal (art. 7º, II);</li>
+      <li>Proteger o atendimento contra fraude e abuso — legítimo interesse (art. 7º, IX), sempre com o mínimo de dados;</li>
+      <li>Enviar novidades ou ofertas — somente com o seu consentimento separado, que pode ser revogado a qualquer momento (art. 7º, I).</li>
+    </ul>
+    <p>Seus dados <b>não são vendidos</b> e não são usados para publicidade de terceiros.</p>
+
+    <h3>5. Com quem os dados são compartilhados</h3>
+    <p>Apenas com os serviços necessários para o atendimento funcionar — por exemplo, a plataforma de mensagens que você usar para falar comigo, o meio de pagamento (como o Pix do seu banco) e a hospedagem do site contratado — cada um tratando os dados conforme a própria política, o que pode envolver transferência internacional. Dados também podem ser compartilhados se uma autoridade competente exigir por lei.</p>
+
+    <h3>6. Por quanto tempo os dados ficam guardados</h3>
+    <ul>
+      <li>Conversas de orçamento que não viram contrato: até 12 meses após o último contato, depois são apagadas;</li>
+      <li>Dados de contrato e documentos fiscais: pelos prazos exigidos em lei;</li>
+      <li>Encerrados esses prazos, os dados são eliminados ou anonimizados, salvo obrigação legal de guarda.</li>
+    </ul>
+
+    <h3>7. Seus direitos (LGPD, art. 18)</h3>
+    <p>Você pode pedir, a qualquer momento e sem custo: confirmação de que seus dados são tratados; acesso a eles; correção de dados incompletos ou errados; anonimização, bloqueio ou eliminação de dados desnecessários ou tratados fora da lei; portabilidade; informação sobre com quem os dados foram compartilhados; revogação de consentimento; e eliminação dos dados tratados com consentimento, respeitadas as obrigações legais de guarda.</p>
+    <p>A confirmação e o acesso são respondidos de forma simplificada e imediata, ou por declaração completa em até 15 dias do pedido. Os demais pedidos são atendidos sem demora; se algo não puder ser feito de imediato, você recebe a explicação. Se não ficar satisfeito, pode peticionar à Autoridade Nacional de Proteção de Dados (ANPD) e aos órgãos de defesa do consumidor.</p>
+
+    <h3>8. Crianças e adolescentes</h3>
+    <p>O serviço é voltado a negócios e a pessoas adultas. Dados de crianças e adolescentes só são tratados quando estritamente necessários e com o consentimento específico de um responsável, conforme o art. 14 da LGPD.</p>
+
+    <h3>9. Segurança</h3>
+    <p>São adotadas medidas proporcionais ao tamanho da operação: acesso restrito às contas, senhas fortes com verificação em duas etapas, coleta mínima de dados e apagamento do que não é mais necessário. Nenhum sistema é 100% seguro; se ocorrer incidente que possa causar risco relevante a você, ele será comunicado conforme a lei.</p>
+
+    <h3>10. Sites de clientes</h3>
+    <p>Nos sites criados para clientes, quem decide sobre os dados dos visitantes e consumidores daquele negócio é o próprio cliente, que deve ter a sua política de privacidade. Cada projeto entregue inclui os textos legais adaptados à realidade daquele negócio.</p>
+
+    <h3>11. Mudanças nesta política</h3>
+    <p>Se esta política mudar, a nova versão é publicada nesta página com a data atualizada. Mudanças relevantes são avisadas pelo canal de atendimento.</p>
+    <p>Veja também: <button type="button" class="link-btn" data-open="cookies">Política de Cookies</button> · <button type="button" class="link-btn" data-open="termos">Termos de Uso e Contratação</button></p>
+  </article>
+</div>
+
+<!-- ===== LEGAL: TERMOS ===== -->
+<div class="overlay" id="termos" role="dialog" aria-modal="true" aria-labelledby="termos-titulo">
+  <div class="ov-bar"><div class="ov-bar-in"><span class="lbl"><b>Termos de Uso e Contratação</b></span><button class="close-btn" data-close>← Voltar</button></div></div>
+  <article class="legal">
+    <h2 id="termos-titulo">Termos de Uso e Contratação</h2>
+    <p class="updated">Última atualização: 16 de dezembro de 2026.</p>
+    <p>Estes termos valem para o uso deste portfólio e para a contratação dos serviços de criação de sites de João Guilherme, com atendimento online a partir de Belo Horizonte, MG. Canais de contato: WhatsApp <a href="https://wa.me/5531982705799?text=Oi%2C%20Jo%C3%A3o!%20Vi%20seu%20portf%C3%B3lio%20de%20sites%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">(31) 98270-5799</a> e e-mail <a href="mailto:joaoguilherme.sites@gmail.com">joaoguilherme.sites@gmail.com</a>. Ao pedir um orçamento ou contratar, você concorda com eles. A proposta escrita do seu projeto complementa estes termos; se houver conflito, vale o que estiver na proposta.</p>
+
+    <h3>1. Exemplos e preços exibidos</h3>
+    <p>Os sites de exemplo são conceitos demonstrativos: nomes, preços, horários e fotos são fictícios ou ilustrativos e não representam clientes reais. As faixas de preço exibidas são referência; o valor final, o escopo, o prazo, a forma de pagamento e eventuais custos de terceiros (domínio, hospedagem, ferramentas pagas) são apresentados por escrito na proposta, antes de qualquer pagamento.</p>
+
+    <h3>2. Contratação e pagamento</h3>
+    <ul>
+      <li>O trabalho começa após a confirmação de 50% do valor (entrada) e o envio dos materiais necessários;</li>
+      <li>Os 50% restantes são pagos na entrega, com o site publicado;</li>
+      <li>O prazo da proposta conta a partir do início e é prorrogado se o envio de materiais ou aprovações atrasar;</li>
+      <li>Cancelamento e reembolso seguem a <button type="button" class="link-btn" data-open="reembolso">Política de Reembolso e Cancelamento</button>, incluindo o direito de arrependimento de 7 dias previsto no Código de Defesa do Consumidor.</li>
+    </ul>
+
+    <h3>3. O que o cliente fornece e garante</h3>
+    <ul>
+      <li>Textos, preços, condições de venda e informações verdadeiras e atualizadas do negócio;</li>
+      <li>Fotos, logotipo e marca que ele tem direito de usar (próprios ou licenciados);</li>
+      <li>O cumprimento das regras do seu setor (por exemplo, normas de saúde, alimentação ou publicidade profissional);</li>
+      <li>Os dados pessoais dos clientes dele que forem coletados pelo site, com a política de privacidade do próprio negócio.</li>
+    </ul>
+    <p>O cliente responde pelo conteúdo que fornece. Conteúdo ilegal, enganoso ou que viole direito de terceiros pode ser recusado ou removido.</p>
+
+    <h3>4. Revisões e mudanças de escopo</h3>
+    <p>Estão incluídas até 2 rodadas de ajustes dentro do escopo contratado (texto, foto, cor e organização). Pedidos fora do escopo — novas páginas, novas funções, nova identidade visual — são orçados à parte e só são executados após a sua aprovação do valor.</p>
+
+    <h3>5. Entrega e conferência</h3>
+    <p>A entrega é o site publicado no endereço combinado. Você confere o conteúdo e aponta correções; defeitos de funcionamento são corrigidos sem custo, conforme a política de reembolso e os prazos legais de garantia de serviço.</p>
+
+    <h3>6. Propriedade intelectual</h3>
+    <ul>
+      <li>Após o pagamento integral, você pode usar o site entregue para o seu negócio, inclusive textos e imagens criados para ele;</li>
+      <li>Componentes genéricos e reutilizáveis (estrutura, código-base e técnicas) podem ser reaproveitados em outros projetos, sem expor dados do seu negócio;</li>
+      <li>Fotos e fontes de banco de imagens seguem a licença de origem, registrada na entrega;</li>
+      <li>O site pode ser exibido neste portfólio como trabalho realizado, salvo se você pedir o contrário por escrito;</li>
+      <li>É proibido copiar este portfólio ou os exemplos para revenda ou para se passar pelo autor.</li>
+    </ul>
+
+    <h3>7. Publicidade honesta</h3>
+    <p>Não são usados depoimentos, avaliações, selos ou números de clientes inventados — nem neste portfólio, nem nos sites entregues. Depoimentos só entram com autorização de cliente real. Não há garantia de vendas, de posição no Google ou de resultado comercial: o site é uma ferramenta, e o resultado depende também do negócio.</p>
+
+    <h3>8. Disponibilidade e manutenção</h3>
+    <p>A hospedagem é prestada por terceiros e pode ter indisponibilidades fora do meu controle. Manutenção contínua, atualizações de conteúdo e suporte após a entrega só estão incluídos se constarem na proposta.</p>
+
+    <h3>9. Responsabilidade</h3>
+    <p>Cada parte responde pelos danos que causar, nos limites da lei. Nada nestes termos afasta direitos garantidos pelo Código de Defesa do Consumidor ou por outra norma aplicável.</p>
+
+    <h3>10. Lei aplicável e foro</h3>
+    <p>Aplica-se a lei brasileira. Em relação de consumo, fica garantido o foro do domicílio do consumidor; nos demais casos, o foro é o de Belo Horizonte, MG.</p>
+
+    <h3>11. Mudanças nestes termos</h3>
+    <p>Estes termos podem ser atualizados nesta página, com a data indicada no topo. A versão vigente na data da sua contratação é a que vale para o seu projeto.</p>
+  </article>
+</div>
+
+<!-- ===== LEGAL: COOKIES ===== -->
+<div class="overlay" id="cookies" role="dialog" aria-modal="true" aria-labelledby="cookies-titulo">
+  <div class="ov-bar"><div class="ov-bar-in"><span class="lbl"><b>Política de Cookies</b></span><button class="close-btn" data-close>← Voltar</button></div></div>
+  <article class="legal">
+    <h2 id="cookies-titulo">Política de Cookies</h2>
+    <p class="updated">Última atualização: 16 de dezembro de 2026.</p>
+    <p>Cookies são pequenos arquivos que um site grava no seu navegador para lembrar informações entre visitas. Eles podem ser necessários ao funcionamento (como manter um login) ou servir para medir audiência e mostrar publicidade.</p>
+
+    <h3>1. Esta página não usa cookies</h3>
+    <p>Este portfólio <b>não grava cookies</b>, não usa armazenamento local do navegador, não tem ferramenta de analytics, pixel de publicidade, fontes externas nem conteúdo incorporado de terceiros (mapas, vídeos ou redes sociais embutidos). Como não há cookie não necessário para autorizar, <b>esta página não exibe banner de cookies</b> — seria um aviso sem função.</p>
+
+    <h3>2. Links para outros serviços</h3>
+    <p>Quando você sai daqui para o WhatsApp, Instagram ou outro serviço, valem os cookies e a política de privacidade daquele serviço. O mesmo vale para o site de um cliente que tenha ferramentas próprias: cada site deve ter a sua política, combinada no projeto.</p>
+
+    <h3>3. Se um dia houver cookies não necessários</h3>
+    <p>Se esta página passar a usar analytics, publicidade ou conteúdo incorporado de terceiros, antes da ativação esta política será atualizada e aparecerá um aviso de cookies com:</p>
+    <ul>
+      <li>Botões de aceitar e de recusar com o mesmo destaque, já na primeira tela do aviso;</li>
+      <li>Categorias desativadas por padrão, para você escolher o que autoriza;</li>
+      <li>Finalidade, duração e compartilhamento de cada categoria, explicados aqui;</li>
+      <li>Forma simples de mudar de ideia e revogar o consentimento depois.</li>
+    </ul>
+    <p>Cookies estritamente necessários ao funcionamento, se existirem, serão listados aqui e não dependem de consentimento, conforme a orientação da Autoridade Nacional de Proteção de Dados (ANPD).</p>
+
+    <h3>4. Como controlar cookies no seu navegador</h3>
+    <p>Você pode apagar ou bloquear cookies nas configurações de privacidade do seu navegador (Chrome, Safari, Firefox, Edge e outros têm essa opção). Bloquear cookies necessários pode fazer alguns sites pararem de funcionar direito; nesta página, nada muda, porque ela não usa nenhum.</p>
+
+    <h3>5. Dúvidas</h3>
+    <p>Fale pelo canal de atendimento em que você recebeu a proposta. Veja também a <button type="button" class="link-btn" data-open="privacidade">Política de Privacidade</button>.</p>
+  </article>
+</div>
+
+<!-- ===== LEGAL: REEMBOLSO ===== -->
+<div class="overlay" id="reembolso" role="dialog" aria-modal="true" aria-labelledby="reembolso-titulo">
+  <div class="ov-bar"><div class="ov-bar-in"><span class="lbl"><b>Reembolso e Cancelamento</b></span><button class="close-btn" data-close>← Voltar</button></div></div>
+  <article class="legal">
+    <h2 id="reembolso-titulo">Política de Reembolso e Cancelamento</h2>
+    <p class="updated">Última atualização: 16 de dezembro de 2026.</p>
+    <p>Esta política vale para a contratação da criação de sites e não limita nenhum direito garantido pelo Código de Defesa do Consumidor (CDC, Lei nº 8.078/1990). Ela é aplicada a todos os clientes, inclusive empresas, como compromisso do serviço.</p>
+
+    <h3>1. Arrependimento em 7 dias (CDC, art. 49)</h3>
+    <p>Como a contratação acontece fora de estabelecimento comercial (online, por mensagem), você pode desistir em até <b>7 dias corridos</b> contados da contratação, sem precisar justificar. Nesse caso:</p>
+    <ul>
+      <li>O pedido pode ser feito pelo mesmo canal da contratação;</li>
+      <li>Você recebe a confirmação do recebimento do pedido;</li>
+      <li>Todos os valores pagos são devolvidos <b>de imediato</b>, monetariamente atualizados, pelo mesmo meio de pagamento sempre que possível.</li>
+    </ul>
+
+    <h3>2. Cancelamento após os 7 dias, antes da entrega</h3>
+    <p>Você pode cancelar a qualquer momento. É devolvida a parte da entrada correspondente ao trabalho ainda não executado, com demonstrativo das etapas já realizadas. Custos de terceiros já pagos e não reembolsáveis (por exemplo, registro de domínio em seu nome), quando discriminados na proposta e comprovados, não são devolvidos.</p>
+
+    <h3>3. Depois da entrega</h3>
+    <ul>
+      <li>Com o site entregue e conferido, o valor restante é devido;</li>
+      <li>Defeito de funcionamento é corrigido sem custo;</li>
+      <li>Para vícios do serviço valem os prazos e alternativas do CDC (reexecução, restituição proporcional do preço ou abatimento, conforme o caso), incluindo o prazo de reclamação de 90 dias para serviço durável (CDC, art. 26, II), contado da entrega ou da constatação do defeito oculto.</li>
+    </ul>
+
+    <h3>4. Cancelamento ou atraso por minha parte</h3>
+    <p>Se eu cancelar o projeto ou não entregar o combinado sem justificativa aceita por você, devolvo integralmente os valores pagos pelo que não foi entregue.</p>
+
+    <h3>5. Como pedir</h3>
+    <p>Envie a solicitação pelo canal da contratação, informando nome, negócio e data do pagamento. Se o reembolso for por Pix, a chave é pedida só nesse momento e usada apenas para a devolução. Você recebe a confirmação do pedido e do reembolso.</p>
+  </article>
+</div>
+
+<!-- ===== LEGAL: ACESSIBILIDADE ===== -->
+<div class="overlay" id="acessibilidade" role="dialog" aria-modal="true" aria-labelledby="acessibilidade-titulo">
+  <div class="ov-bar"><div class="ov-bar-in"><span class="lbl"><b>Acessibilidade</b></span><button class="close-btn" data-close>← Voltar</button></div></div>
+  <article class="legal">
+    <h2 id="acessibilidade-titulo">Declaração de Acessibilidade</h2>
+    <p class="updated">Última atualização: 16 de dezembro de 2026.</p>
+    <p>Este portfólio — e os sites entregues aos clientes — são construídos tendo como referência as diretrizes WCAG 2.2, nível AA, e a Lei Brasileira de Inclusão (Lei nº 13.146/2015), que exige acessibilidade nos sites de empresas com sede ou representação no Brasil.</p>
+
+    <h3>O que é feito na prática</h3>
+    <ul>
+      <li>Texto alternativo descritivo em todas as imagens de conteúdo;</li>
+      <li>Contraste de cor mínimo de 4,5:1 nos textos, conferido cor a cor;</li>
+      <li>Navegação completa por teclado, com foco visível e ordem lógica;</li>
+      <li>Formulários com rótulos ligados aos campos, mensagens de erro em texto e áreas de toque de pelo menos 44 px;</li>
+      <li>Botões e links com nomes claros, que dizem o que acontece ao clicar;</li>
+      <li>Layout que se adapta ao celular e ao zoom sem rolagem lateral;</li>
+      <li>Respeito à preferência de movimento reduzido do aparelho;</li>
+      <li>Estrutura de títulos e regiões para leitores de tela, com atalho para pular ao conteúdo.</li>
+    </ul>
+
+    <h3>Limitações conhecidas</h3>
+    <p>As fotos dos exemplos são ilustrativas e descritas pelo texto alternativo. Serviços externos acessados a partir daqui (WhatsApp, Instagram e hospedagem) têm a própria acessibilidade, fora do meu controle. Esta declaração descreve o esforço e as medidas adotadas; não é uma certificação.</p>
+
+    <h3>Encontrou uma barreira?</h3>
+    <p>Se algo nesta página dificultar o seu uso — com leitor de tela, teclado, zoom ou qualquer outra tecnologia assistiva — avise pelo canal de atendimento em que você recebeu a proposta, contando o que aconteceu. A correção de barreiras de acessibilidade tem prioridade.</p>
+  </article>
+</div>
+
+<a class="wa-float" href="https://wa.me/5531982705799?text=Oi%2C%20Jo%C3%A3o!%20Vi%20seu%20portf%C3%B3lio%20de%20sites%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" aria-label="Falar com João Guilherme no WhatsApp, número (31) 98270-5799 (abre em nova aba)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg><span>WhatsApp</span></a>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast'), toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg; toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ toast.classList.remove('show'); },4200);
+  }
+
+  // Filters
+  var chips=document.querySelectorAll('.chip');
+  var filterStatus=document.getElementById('filterStatus');
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      var f=chip.getAttribute('data-filter'), visible=0;
+      document.querySelectorAll('#cards .card').forEach(function(card){
+        var show = f==='todos' || card.getAttribute('data-cat')===f;
+        card.classList.toggle('hidden', !show);
+        if(show) visible++;
+      });
+      filterStatus.textContent = visible===1 ? '1 exemplo exibido.' : visible+' exemplos exibidos.';
+    });
+  });
+
+  // Overlays (demos + legal pages) with focus trap and hash support
+  var stack=[]; // {el, returnFocus}
+  var FOCUSABLE='a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])';
+  function topOverlay(){ return stack.length ? stack[stack.length-1].el : null; }
+  function setBackgroundInert(on){
+    ['nav','header','main','footer','.wa-float'].forEach(function(sel){
+      var el=document.querySelector(sel);
+      if(el){ if(on){ el.setAttribute('inert',''); } else { el.removeAttribute('inert'); } }
+    });
+  }
+  function openOverlay(id, pushHash){
+    var ov=document.getElementById(id);
+    if(!ov || ov.classList.contains('open')) return;
+    stack.push({el:ov, returnFocus:document.activeElement});
+    ov.classList.add('open'); ov.scrollTop=0;
+    document.body.style.overflow='hidden';
+    setBackgroundInert(true);
+    if(pushHash!==false && location.hash!=='#'+id){
+      try{ history.pushState(null,'','#'+id); }catch(e){}
+    }
+    var close=ov.querySelector('[data-close]');
+    if(close) close.focus();
+  }
+  function closeOverlay(ov, pushHash){
+    var idx=-1;
+    for(var i=stack.length-1;i>=0;i--){ if(stack[i].el===ov){ idx=i; break; } }
+    if(idx===-1) return;
+    var entry=stack.splice(idx,1)[0];
+    ov.classList.remove('open');
+    var newTop=topOverlay();
+    if(pushHash!==false){
+      try{ history.pushState(null,'', newTop ? '#'+newTop.id : location.pathname+location.search); }catch(e){}
+    }
+    if(!newTop){
+      document.body.style.overflow='';
+      setBackgroundInert(false);
+      if(entry.returnFocus && document.contains(entry.returnFocus)) entry.returnFocus.focus();
+    } else {
+      var close=newTop.querySelector('[data-close]');
+      if(close) close.focus();
+    }
+  }
+  document.querySelectorAll('[data-open]').forEach(function(btn){
+    btn.addEventListener('click',function(){ openOverlay(btn.getAttribute('data-open')); });
+  });
+  document.querySelectorAll('[data-close]').forEach(function(btn){
+    btn.addEventListener('click',function(){ closeOverlay(btn.closest('.overlay')); });
+  });
+  document.addEventListener('keydown',function(e){
+    var top=topOverlay();
+    if(!top) return;
+    if(e.key==='Escape'){ closeOverlay(top); return; }
+    if(e.key!=='Tab') return;
+    var items=Array.prototype.filter.call(top.querySelectorAll(FOCUSABLE),function(el){
+      return el.offsetParent!==null || el===document.activeElement;
+    });
+    if(!items.length) return;
+    var first=items[0], last=items[items.length-1];
+    if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+  });
+  window.addEventListener('popstate',function(){
+    var id=location.hash.replace('#','');
+    var target=id && document.getElementById(id);
+    var top=topOverlay();
+    if(target && target.classList.contains('overlay')){
+      if(!top || top!==target) openOverlay(id,false);
+    } else if(top){
+      closeOverlay(top,false);
+    }
+  });
+  if(location.hash){
+    var startId=location.hash.replace('#','');
+    var startEl=document.getElementById(startId);
+    if(startEl && startEl.classList.contains('overlay')) openOverlay(startId,false);
+  }
+  document.querySelectorAll('[data-demo-cta]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      showToast('Demonstração: no site real, este botão abre o WhatsApp do negócio.');
+    });
+  });
+
+  // Quote form: local only, minimal data, explicit consent
+  var form=document.getElementById('quoteForm');
+  var nome=document.getElementById('f-nome'),
+      tipo=document.getElementById('f-tipo'),
+      need=document.getElementById('f-need'),
+      consent=document.getElementById('f-consent'),
+      result=document.getElementById('msgResult'),
+      msgOut=document.getElementById('msgOut');
+  function setError(field, errId, msg){
+    var err=document.getElementById(errId);
+    if(msg){
+      err.textContent='Erro: '+msg; err.classList.add('show');
+      field.setAttribute('aria-invalid','true');
+      return false;
+    }
+    err.textContent=''; err.classList.remove('show');
+    field.removeAttribute('aria-invalid');
+    return true;
+  }
+  function validate(){
+    var ok=true, firstBad=null;
+    if(!setError(nome,'err-nome', nome.value.trim().length>=2 ? '' : 'informe o nome do negócio.')){ ok=false; firstBad=firstBad||nome; }
+    if(!setError(tipo,'err-tipo', tipo.value ? '' : 'selecione o tipo de negócio.')){ ok=false; firstBad=firstBad||tipo; }
+    if(!setError(consent,'err-consent', consent.checked ? '' : 'é preciso concordar para enviar o pedido de orçamento.')){ ok=false; firstBad=firstBad||consent; }
+    return {ok:ok, firstBad:firstBad};
+  }
+  [nome,tipo,consent].forEach(function(field){
+    field.addEventListener('input',function(){ validate(); });
+    field.addEventListener('change',function(){ validate(); });
+  });
+  var waGenerated=document.getElementById('waGenerated');
+  function buildMessage(){
+    var lines=[
+      'Oi, João! Vi seu portfólio de sites e quero um orçamento.',
+      'Negócio: '+nome.value.trim(),
+      'Tipo: '+tipo.value
+    ];
+    if(need.value.trim()) lines.push('O que eu preciso: '+need.value.trim());
+    lines.push('Pode me passar as perguntas rápidas e o preço fechado?');
+    return lines.join('\n');
+  }
+  function prepareMessage(){
+    var v=validate();
+    if(!v.ok){
+      result.classList.remove('show');
+      if(v.firstBad) v.firstBad.focus();
+      showToast('Confira os campos marcados para continuar.');
+      return null;
+    }
+    var msg=buildMessage();
+    msgOut.value=msg;
+    waGenerated.href='https://wa.me/5531982705799?text='+encodeURIComponent(msg);
+    result.classList.add('show');
+    return msg;
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var msg=prepareMessage();
+    if(!msg) return;
+    var opened=window.open(waGenerated.href,'_blank','noopener,noreferrer');
+    if(opened){
+      showToast('WhatsApp aberto com a mensagem pronta. É só apertar enviar lá.');
+    } else {
+      showToast('Mensagem pronta abaixo: toque em “Abrir WhatsApp com a mensagem” ou copie o texto.');
+      waGenerated.focus();
+    }
+  });
+  document.getElementById('generateOnly').addEventListener('click',function(){
+    var msg=prepareMessage();
+    if(!msg) return;
+    msgOut.focus(); msgOut.select();
+    showToast('Mensagem gerada. Copie e envie por onde preferir, ou abra o WhatsApp pelo botão abaixo.');
+  });
+  document.getElementById('copyGenerated').addEventListener('click',function(){
+    function done(){ showToast('Mensagem copiada! É só colar no WhatsApp (31) 98270-5799 ou onde preferir.'); }
+    function fallback(){
+      msgOut.focus(); msgOut.select();
+      try{
+        if(document.execCommand('copy')){ done(); }
+        else{ showToast('Não consegui copiar automaticamente: a mensagem está selecionada, copie manualmente.'); }
+      }catch(err){
+        showToast('Não consegui copiar automaticamente: a mensagem está selecionada, copie manualmente.');
+      }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(msgOut.value).then(done).catch(fallback);
+    } else { fallback(); }
+  });
+})();
+</script>
+</body>
+</html>
